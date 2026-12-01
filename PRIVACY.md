@@ -1,0 +1,23 @@
+# Revispring privacy information
+
+Applies to Revispring 1.4.0. Effective 1 December 2026. Developer: Yash Shah. For privacy questions, use the [Revispring support tracker](https://github.com/ybs294000/Revispring-beta/issues); do not post private study content or credentials in a public issue.
+
+Revispring stores study content, attempts, recall history, notes, images, recordings, documents, sessions, plans and preferences locally on the Android device. The app has no required account, backend, advertisements or analytics SDK. Version 1.4 uses Internet access only for optional user-key AI, which is disabled by default. Ordinary study works offline. Rich-content readers block remote resources and imported scripts.
+
+Notifications are optional. Android notification permission is requested when you enable reminders or timer-completion alerts. Precise timed focus/break alerts can use separately granted Alarms & reminders access. Recall reminders use Android background scheduling and may be delayed. You can pause content/type/scope recall, change reminder times, quiet hours and snooze settings without deleting progress.
+
+The Android document picker grants access to selected imports/exports. Optional automatic backups retain permission to a folder you explicitly choose. They are off by default; retention removes only exact app-created backup URIs after successful read-back verification. Other files are not scanned or deleted. A selected local/cloud storage provider operates under its own terms. Exported full backups can contain authored content, original imported Anki fields, local images/audio/PDF originals, settings and study history. Selected sharing exports omit personal settings/plans and original hidden Anki fields; matching review history is opt-in. Preview exported files before sharing sensitive study material.
+
+Android automatic cloud backup is disabled. Uninstalling or clearing storage removes app-managed data, including private media and local folder access records. Export a full-library media ZIP before changing devices/uninstalling; JSON and standalone Markdown contain references without the original image/audio/PDF bytes. Audio-card exports include full original recordings, not just the played excerpt. Removing source content preserves historical snapshots until all app data is cleared. Storage cleanup preserves referenced history images and conservatively pinned unfinished/legacy images.
+
+This disclosure describes the distributed 1.4.0 sideload package. It does not imply a Google Play listing. Any future store declarations must describe the permissions, dependencies and optional transmission behavior of that exact store package.
+
+## Optional user-key AI
+
+AI requires an eligible adult's own Groq account/API key and explicit enablement. Before each send the app shows the instruction and selected study text. That reviewed study text is transmitted directly to Groq with fixed generation/formatting instructions; the app does not silently send other library content, images, recordings or PDFs. Provider terms, quota, data controls and any provider-account charges apply. Review the provider’s current terms and data controls; this app does not guarantee provider retention policy. No developer-funded AI service or backend is used.
+
+An optional local study profile stores learning level, course/exam, language, explanation preferences and goals in ordinary device preferences. Full backups containing preferences include this profile. It is excluded from requests by default; enabling Include my study profile adds its exact text to that request's preview. No inferred study history is automatically appended. A provider key does not import ChatGPT memories or conversations. You can edit or delete the profile independently of the separately encrypted key.
+
+The key is encrypted using Android Keystore and stored outside backups. It is not included in study exports, logs or Android saved state. Private AI requests/results are also excluded from library backups until explicitly saved as study content. Forget key disables access; stopping a request prevents automatic retries but cannot undo text already sent to a provider. Network errors do not trigger automatic fallback to another model. AI evaluation is advice and never silently changes quiz scores.
+
+The app's Internet permission is a normal Android permission with no runtime system dialog. The separate in-app AI enablement and send confirmation control use. Offline rich-content readers continue blocking remote resources. Public store/privacy/Data safety declarations must describe the actual final optional transmission feature before publication.
